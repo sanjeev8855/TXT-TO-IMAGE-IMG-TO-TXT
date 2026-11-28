@@ -329,4 +329,17 @@
       if (window.showStudioToast) window.showStudioToast(`🚀 Liftoff complete! Welcome to Multimodal Studio, ${cleanName}.`);
     }, 1500);
   });
+
+  // Auto-dismiss if session is already authenticated
+  try {
+    const existing = localStorage.getItem('multimodal_auth_user');
+    if (existing) {
+      const entryScreen = document.getElementById('galaxy-auth-entry-screen');
+      if (entryScreen) {
+        entryScreen.classList.add('dismissed');
+      }
+    }
+  } catch (err) {
+    console.warn('Auth state check error:', err);
+  }
 })();
