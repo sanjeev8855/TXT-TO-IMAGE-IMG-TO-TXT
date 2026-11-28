@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/static/galaxy_auth.css">
   <link rel="stylesheet" href="/static/galaxy_effects.css">
   <link rel="stylesheet" href="/static/neon_loader.css">
+  <link rel="stylesheet" href="/static/study_lab.css">
   <script>
     (function() {
       const saved = localStorage.getItem('research_lab_theme');
@@ -1227,6 +1228,10 @@
         <button onclick="switchTab('pipeline')" class="nav-tab border-transparent text-app-muted" data-tab="pipeline">
           Architecture
         </button>
+        <button onclick="switchTab('study-lab')" class="nav-tab border-transparent text-app-muted flex items-center space-x-1" data-tab="study-lab">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span>Study Lab</span>
+        </button>
         <button onclick="openGalaxyAuthScreen('login')" class="nav-tab border-transparent text-app-muted flex items-center space-x-1" data-tab="auth-portal">
           <span>Portal</span>
         </button>
@@ -2160,6 +2165,20 @@
         <p class="text-xs text-app-muted">Sequential research architecture defining inputs, models, operations, and explainability protocols.</p>
       </div>
 
+      <!-- Direct Bridge to Study Lab -->
+      <div class="p-3.5 bg-sky-500/10 border border-sky-500/30 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center space-x-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          <div>
+            <h4 class="text-xs font-semibold text-sky-300 font-mono">Live Visual Pipeline & Study Lab Extension Active</h4>
+            <p class="text-[11px] text-app-muted">Expose 3D RGB scatter, CIELAB histograms, KMeans elbow curve, spatial masks & reconstruction fidelity.</p>
+          </div>
+        </div>
+        <button onclick="switchTab('study-lab')" class="btn-acid text-xs py-1.5 px-3.5 whitespace-nowrap">
+          Open Study Lab 🔬 →
+        </button>
+      </div>
+
       <div class="space-y-3" id="pipeline-stages-container">
         <!-- Rendered by JS -->
       </div>
@@ -2171,6 +2190,448 @@
         </button>
         <div class="flex items-center space-x-2">
           <span class="text-app-muted text-[11px] hidden sm:inline font-mono">Module 07 of 07</span>
+          <button onclick="switchTab('study-lab')" class="btn-acid text-xs py-2 px-4">
+            Next: Study Lab 🔬 →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TAB 8.5: VISUAL PIPELINE & STUDY LAB                           -->
+    <!-- ============================================================== -->
+    <div id="tab-study-lab" class="tab-content hidden space-y-6">
+      <!-- Header Banner & Actions -->
+      <div class="border-b border-app-border pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="kicker">08 / Interactive Telemetry</span>
+          <h2 class="text-lg font-bold text-app-text tracking-tight mt-0.5 flex items-center space-x-2">
+            <span>Visual Pipeline & Analytical Study Lab</span>
+            <span class="px-2 py-0.5 text-[10px] font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 rounded-full">REAL-TIME TELEMETRY</span>
+          </h2>
+          <p class="text-xs text-app-muted">Sequential stage-by-stage mathematics, 3D color distributions, spatial segmentation masks, and perceptual ΔE00 reconstruction loop.</p>
+        </div>
+        <div class="flex items-center space-x-2.5">
+          <button onclick="window.StudyLab.loadTelemetry(state.uploadedFilename || 'upload_048d5d2ed0_test_sky.png')" class="btn-clear-pill flex items-center space-x-1.5" title="Sync / reload telemetry for active image">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Sync Telemetry</span>
+          </button>
+          <button onclick="window.StudyLab.exportPDFReport()" class="btn-acid text-xs py-2 px-4 flex items-center space-x-1.5" title="Export complete multi-page PDF study report">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Export Full Report (PDF)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="study-lab-empty-state" class="res-card p-12 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400 text-2xl">
+          🔬
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-base font-semibold text-app-text">No Telemetry Currently Loaded</h3>
+          <p class="text-xs text-app-muted max-w-md mx-auto">Upload an image in the Image → Text studio or load the sample test asset to initialize all 4 visual pipeline stages.</p>
+        </div>
+        <button onclick="window.StudyLab.loadTelemetry('upload_048d5d2ed0_test_sky.png')" class="btn-acid text-xs py-2 px-5">
+          Load Sample Asset & Initialize ↗
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div id="study-lab-loader" class="hidden res-card p-10 text-center space-y-3">
+        <div class="inline-block animate-spin w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full"></div>
+        <p class="text-xs font-mono text-cyan-400">Extracting multidimensional channel telemetry & CIELAB tensors...</p>
+      </div>
+
+      <!-- Active Content Section -->
+      <div id="study-lab-content" class="hidden space-y-6">
+
+        <!-- ================= STAGE 1 ================= -->
+        <div class="study-stage-card space-y-4" id="study-stage-1">
+          <div class="flex items-center justify-between border-b border-app-border pb-3">
+            <div class="flex items-center space-x-2.5">
+              <span class="study-stage-badge stage-badge-unlocked">STAGE 01</span>
+              <h3 class="text-sm font-semibold text-app-text font-mono">Image Ingestion & Channel Decomposition</h3>
+            </div>
+            <span class="text-[11px] font-mono text-cyan-400">RGB Tensor • Stratified 3D Cloud</span>
+          </div>
+
+          <!-- Metadata Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+            <div class="p-2.5 rounded-lg bg-surface-subtle border border-app-border">
+              <span class="text-app-muted text-[10px] block uppercase">Resolution</span>
+              <strong id="study-meta-dimensions" class="text-app-text font-bold text-sm">--</strong>
+            </div>
+            <div class="p-2.5 rounded-lg bg-surface-subtle border border-app-border">
+              <span class="text-app-muted text-[10px] block uppercase">Aspect Ratio</span>
+              <strong id="study-meta-aspect" class="text-cyan-400 font-bold text-sm">--</strong>
+            </div>
+            <div class="p-2.5 rounded-lg bg-surface-subtle border border-app-border">
+              <span class="text-app-muted text-[10px] block uppercase">Pixel Count</span>
+              <strong id="study-meta-pixels" class="text-app-text font-bold text-sm">--</strong>
+            </div>
+            <div class="p-2.5 rounded-lg bg-surface-subtle border border-app-border">
+              <span class="text-app-muted text-[10px] block uppercase">Color Mode / Depth</span>
+              <strong id="study-meta-depth" class="text-emerald-400 font-bold text-sm">--</strong>
+            </div>
+          </div>
+
+          <!-- Channels & 3D Scatter Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Monochrome Previews -->
+            <div class="space-y-2">
+              <span class="text-[11px] font-mono text-app-muted font-semibold block">Separated Monochrome Channels (R, G, B)</span>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="channel-preview-card card-red">
+                  <img id="study-img-channel-red" class="channel-preview-img" alt="Red Channel" />
+                  <span class="text-[10px] font-mono text-red-400 font-bold block">Red Channel (R)</span>
+                </div>
+                <div class="channel-preview-card card-green">
+                  <img id="study-img-channel-green" class="channel-preview-img" alt="Green Channel" />
+                  <span class="text-[10px] font-mono text-emerald-400 font-bold block">Green Channel (G)</span>
+                </div>
+                <div class="channel-preview-card card-blue">
+                  <img id="study-img-channel-blue" class="channel-preview-img" alt="Blue Channel" />
+                  <span class="text-[10px] font-mono text-sky-400 font-bold block">Blue Channel (B)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3D RGB Color Scatter Plot -->
+            <div class="space-y-2">
+              <span class="text-[11px] font-mono text-app-muted font-semibold block">Interactive 3D RGB Color Scatter Cube [0, 255]³</span>
+              <div id="study-scatter-container" class="study-3d-scatter-box">
+                <canvas id="study-scatter-canvas"></canvas>
+                <div class="scatter-overlay-hint">Drag to Rotate 3D Space ↻</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Study Notes -->
+          <div class="pt-2 border-t border-app-border space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-mono text-app-muted font-semibold">Stage 1 Study Notes & Observations:</label>
+              <span id="save-indicator-stage1" class="text-[10px] font-mono text-emerald-400 transition opacity-0">Auto-saved ✓</span>
+            </div>
+            <textarea class="study-notes-area" data-stage-key="stage1" placeholder="Record observations on dynamic range, channel clipping, and spatial color clustering..."></textarea>
+          </div>
+        </div>
+
+        <!-- ================= STAGE 2 ================= -->
+        <div class="study-stage-card space-y-4" id="study-stage-2">
+          <div class="flex items-center justify-between border-b border-app-border pb-3">
+            <div class="flex items-center space-x-2.5">
+              <span class="study-stage-badge stage-badge-unlocked">STAGE 02</span>
+              <h3 class="text-sm font-semibold text-app-text font-mono">Perceptual Color Space Transformation (sRGB → CIELAB D65)</h3>
+            </div>
+            <span class="text-[11px] font-mono text-purple-400">Non-Linear Perceptual Mapping</span>
+          </div>
+
+          <!-- 3 Histograms: L*, a*, b* -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-3 rounded-lg bg-surface-subtle border border-app-border space-y-1">
+              <span class="text-[11px] font-mono text-app-text font-semibold block">Lightness Distribution L* [0, 100]</span>
+              <div id="study-hist-l" class="study-hist-svg"></div>
+            </div>
+            <div class="p-3 rounded-lg bg-surface-subtle border border-app-border space-y-1">
+              <span class="text-[11px] font-mono text-app-text font-semibold block">Green-Red Axis a* [-128, +127]</span>
+              <div id="study-hist-a" class="study-hist-svg"></div>
+            </div>
+            <div class="p-3 rounded-lg bg-surface-subtle border border-app-border space-y-1">
+              <span class="text-[11px] font-mono text-app-text font-semibold block">Blue-Yellow Axis b* [-128, +127]</span>
+              <div id="study-hist-b" class="study-hist-svg"></div>
+            </div>
+          </div>
+
+          <!-- Collapsible Under the Hood Math Drawer -->
+          <details class="study-math-drawer">
+            <summary>
+              <span>▸ Under the Hood: Matrix Math, D65 White Point & Conversion Tensors</span>
+              <span class="text-[10px] text-app-muted">Click to Expand</span>
+            </summary>
+            <div class="study-math-content space-y-3">
+              <div>
+                <strong class="text-sky-300 block mb-1">1. sRGB Linearization & Standard D65 Matrix Transformation:</strong>
+                <div class="matrix-block font-mono text-[10px] leading-relaxed">
+                  [X]   [ 0.4124564  0.3575761  0.1804375 ] [ R_linear ]<br/>
+                  [Y] = [ 0.2126729  0.7151522  0.0721750 ] [ G_linear ] × 100<br/>
+                  [Z]   [ 0.0193339  0.1191920  0.9503041 ] [ B_linear ]
+                </div>
+              </div>
+              <div>
+                <strong class="text-sky-300 block mb-1">2. Sample Pixel Conversions in Current Asset:</strong>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-[11px] font-mono">
+                    <thead class="text-app-muted border-b border-app-border">
+                      <tr>
+                        <th class="p-1.5">Hex</th>
+                        <th class="p-1.5">sRGB</th>
+                        <th class="p-1.5">CIE XYZ</th>
+                        <th class="p-1.5">CIELAB [L*, a*, b*]</th>
+                      </tr>
+                    </thead>
+                    <tbody id="study-pixel-samples-body" class="divide-y divide-app-border"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Study Notes -->
+          <div class="pt-2 border-t border-app-border space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-mono text-app-muted font-semibold">Stage 2 Study Notes & Observations:</label>
+              <span id="save-indicator-stage2" class="text-[10px] font-mono text-emerald-400 transition opacity-0">Auto-saved ✓</span>
+            </div>
+            <textarea class="study-notes-area" data-stage-key="stage2" placeholder="Record observations on perceptual luminance bias, chromatic balance across a* and b*, and skin tone / ambient lighting..."></textarea>
+          </div>
+        </div>
+
+        <!-- ================= STAGE 3 ================= -->
+        <div class="study-stage-card space-y-4" id="study-stage-3">
+          <div class="flex items-center justify-between border-b border-app-border pb-3">
+            <div class="flex items-center space-x-2.5">
+              <span class="study-stage-badge stage-badge-unlocked">STAGE 03</span>
+              <h3 class="text-sm font-semibold text-app-text font-mono">Clustering Mathematics & Color Ratio Breakdown</h3>
+            </div>
+            <span class="text-[11px] font-mono text-emerald-400">KMeans Inertia • Centroid Ratios</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Elbow Curve -->
+            <div class="p-3 rounded-lg bg-surface-subtle border border-app-border space-y-2">
+              <span class="text-[11px] font-mono text-app-text font-semibold block">Inertia / Elbow Optimization Curve</span>
+              <div id="study-elbow-svg" class="w-full h-[140px]"></div>
+              <p class="text-[10px] font-mono text-app-muted">Quantifies WCSS (Within-Cluster Sum of Squares) minimizing variance across k=2 to k=10.</p>
+            </div>
+
+            <!-- Centroid Table -->
+            <div class="lg:col-span-2 space-y-2">
+              <span class="text-[11px] font-mono text-app-text font-semibold block">Extracted Cluster Centroids & Ratios</span>
+              <!-- Ratio Bar -->
+              <div id="study-ratio-bar" class="flex w-full h-4 rounded-full overflow-hidden border border-app-border shadow-inner"></div>
+              <!-- Table -->
+              <div class="overflow-x-auto max-h-[160px] overflow-y-auto border border-app-border rounded-lg">
+                <table class="w-full text-left text-xs font-mono">
+                  <thead class="bg-surface-muted text-app-muted sticky top-0">
+                    <tr>
+                      <th class="p-2">#</th>
+                      <th class="p-2">Color</th>
+                      <th class="p-2">Hex</th>
+                      <th class="p-2">sRGB</th>
+                      <th class="p-2">CIELAB</th>
+                      <th class="p-2">Ratio</th>
+                      <th class="p-2">Harmony</th>
+                    </tr>
+                  </thead>
+                  <tbody id="study-centroids-body" class="divide-y divide-app-border"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Study Notes -->
+          <div class="pt-2 border-t border-app-border space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-mono text-app-muted font-semibold">Stage 3 Study Notes & Observations:</label>
+              <span id="save-indicator-stage3" class="text-[10px] font-mono text-emerald-400 transition opacity-0">Auto-saved ✓</span>
+            </div>
+            <textarea class="study-notes-area" data-stage-key="stage3" placeholder="Analyze cluster separation, dominant color dominance, and color harmony balance..."></textarea>
+          </div>
+        </div>
+
+        <!-- ================= STAGE 4 ================= -->
+        <div class="study-stage-card space-y-4" id="study-stage-4">
+          <div class="flex items-center justify-between border-b border-app-border pb-3">
+            <div class="flex items-center space-x-2.5">
+              <span class="study-stage-badge stage-badge-unlocked">STAGE 04</span>
+              <h3 class="text-sm font-semibold text-app-text font-mono">Spatial & Saliency Heatmap Explorer</h3>
+            </div>
+            <span class="text-[11px] font-mono text-amber-400">Luminance • Edge Contrast • Color Masks</span>
+          </div>
+
+          <!-- Analytical Views -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- Luminance -->
+            <div class="p-3 rounded-lg bg-surface-subtle border border-app-border space-y-2 text-center">
+              <span class="text-[11px] font-mono text-app-muted font-semibold block">Luminance Intensity Map</span>
+              <img id="study-img-luminance" class="w-full aspect-square object-cover rounded-lg border border-app-border" alt="Luminance Map" />
+            </div>
+            <!-- Edge / Gradient -->
+            <div class="p-3 rounded-lg bg-surface-subtle border border-app-border space-y-2 text-center">
+              <span class="text-[11px] font-mono text-app-muted font-semibold block">Sobel Edge Gradient Density</span>
+              <img id="study-img-edge" class="w-full aspect-square object-cover rounded-lg border border-app-border" alt="Edge Gradient" />
+            </div>
+            <!-- Per-Color Binary Mask -->
+            <div class="p-3 rounded-lg bg-surface-subtle border border-app-border space-y-2 text-center">
+              <span class="text-[11px] font-mono text-app-muted font-semibold block">Active Cluster Mask (Binary)</span>
+              <img id="study-img-mask-binary" class="w-full aspect-square object-cover rounded-lg border border-app-border" alt="Binary Mask" />
+            </div>
+            <!-- Composite Overlay -->
+            <div class="p-3 rounded-lg bg-surface-subtle border border-app-border space-y-2 text-center">
+              <span class="text-[11px] font-mono text-app-muted font-semibold block">Spatial Highlight Overlay</span>
+              <img id="study-img-mask-overlay" class="w-full aspect-square object-cover rounded-lg border border-app-border" alt="Mask Overlay" />
+            </div>
+          </div>
+
+          <!-- Spatial Mask Selector Tabs -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-app-muted font-semibold">Select Color Cluster to Inspect Spatial Localization:</span>
+              <span id="study-mask-active-label" class="text-xs font-mono text-cyan-400 font-semibold">--</span>
+            </div>
+            <div id="study-spatial-mask-tabs" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Study Notes -->
+          <div class="pt-2 border-t border-app-border space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-mono text-app-muted font-semibold">Stage 4 Study Notes & Observations:</label>
+              <span id="save-indicator-stage4" class="text-[10px] font-mono text-emerald-400 transition opacity-0">Auto-saved ✓</span>
+            </div>
+            <textarea class="study-notes-area" data-stage-key="stage4" placeholder="Document spatial localization of dominant tones, edge sharpness, and lighting focus..."></textarea>
+          </div>
+        </div>
+
+        <!-- ================= STAGE 5: RECONSTRUCTION & FIDELITY ================= -->
+        <div class="study-stage-card space-y-5" id="study-stage-5">
+          <div class="flex items-center justify-between border-b border-app-border pb-3">
+            <div class="flex items-center space-x-2.5">
+              <span class="study-stage-badge stage-badge-unlocked">RECONSTRUCTION LOOP</span>
+              <h3 class="text-sm font-semibold text-app-text font-mono">Deterministic Prompt Synthesis & Palette Fidelity Verification</h3>
+            </div>
+            <span class="text-[11px] font-mono text-cyan-400">CIEDE2000 ΔE00 Drift Analysis</span>
+          </div>
+
+          <!-- Attribution Segments -->
+          <div class="space-y-2">
+            <span class="text-[11px] font-mono text-app-muted font-semibold block">Stage-Attributed Prompt Assembly:</span>
+            <div id="study-prompt-segments" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Reconstruction Trigger Box -->
+          <div class="p-4 rounded-xl bg-surface-subtle border border-app-border space-y-3">
+            <label class="text-[11px] font-mono text-app-muted font-semibold block">Editable Synthesized Prompt for Latent Diffusion Reconstruction:</label>
+            <textarea id="study-reconstruct-prompt" rows="3" class="w-full p-2.5 rounded-lg bg-surface border border-app-border font-mono text-xs text-app-text focus:outline-none focus:border-cyan-400"></textarea>
+            <div class="flex items-center justify-between">
+              <span id="study-reconstruct-status" class="text-xs font-mono text-cyan-400"></span>
+              <button id="btn-study-reconstruct" onclick="window.StudyLab.generateReconstruction()" class="btn-acid text-xs py-2 px-5">
+                Generate Reconstruction ⚡
+              </button>
+            </div>
+          </div>
+
+          <!-- Before/After & Fidelity Section (Revealed upon generation) -->
+          <div id="study-reconstruction-results" class="hidden space-y-5 pt-3 border-t border-app-border">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+              <!-- Interactive Before / After Split Slider -->
+              <div class="space-y-2">
+                <span class="text-[11px] font-mono text-app-muted font-semibold block text-center">Interactive Comparison: Original (Left) vs Reconstructed (Right)</span>
+                <div id="study-slider-container" class="study-slider-container">
+                  <img id="study-slider-gen-img" class="study-slider-img" alt="Reconstructed Asset" />
+                  <div id="study-slider-overlay" class="study-slider-overlay" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
+                    <img id="study-slider-orig-img" class="study-slider-img" alt="Original Asset" />
+                  </div>
+                  <div id="study-slider-divider" class="study-slider-divider" style="left: 50%;">
+                    <div class="study-slider-handle">↔</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fidelity Score & Gauge -->
+              <div class="p-5 rounded-xl bg-surface-subtle border border-app-border space-y-4 text-center">
+                <span class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider block">CIEDE2000 Palette Fidelity Gauge</span>
+                
+                <!-- Gauge SVG -->
+                <div class="fidelity-gauge-container">
+                  <svg class="fidelity-gauge-svg" viewBox="0 0 200 110">
+                    <!-- Outer arc track -->
+                    <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="14" stroke-linecap="round" />
+                    <!-- Colored gradient arc -->
+                    <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gauge-gradient)" stroke-width="14" stroke-linecap="round" />
+                    <defs>
+                      <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ef4444" />
+                        <stop offset="50%" stop-color="#f59e0b" />
+                        <stop offset="100%" stop-color="#22c55e" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Center Pivot -->
+                    <circle cx="100" cy="100" r="6" fill="#38bdf8" />
+                    <!-- Needle -->
+                    <line id="study-gauge-needle" class="fidelity-gauge-needle" x1="100" y1="100" x2="100" y2="30" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" style="transform: rotate(0deg);" />
+                  </svg>
+                </div>
+
+                <div class="space-y-1">
+                  <div class="text-2xl font-bold font-mono text-emerald-400" id="study-fidelity-score-text">--%</div>
+                  <div class="text-xs font-mono text-app-muted" id="study-drift-score-text">ΔE00: --</div>
+                </div>
+
+                <p id="study-fidelity-interpretation" class="text-xs text-app-text font-mono bg-surface p-2.5 rounded-lg border border-app-border leading-relaxed">
+                  Awaiting reconstruction generation...
+                </p>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Cluster Matching Table -->
+            <div class="space-y-2">
+              <span class="text-[11px] font-mono text-app-muted font-semibold block">Optimal Transport (EMD) Palette Pairings & Perceptual Drift (ΔE00)</span>
+              <div class="overflow-x-auto border border-app-border rounded-lg">
+                <table class="w-full text-left text-xs font-mono">
+                  <thead class="bg-surface-muted text-app-muted">
+                    <tr>
+                      <th class="p-2">Original Anchor</th>
+                      <th class="p-2">Reconstructed Match</th>
+                      <th class="p-2">ΔE00 Difference</th>
+                      <th class="p-2">Ratio Weight</th>
+                    </tr>
+                  </thead>
+                  <tbody id="study-fidelity-matches-body" class="divide-y divide-app-border"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= STAGE 6: EXECUTIVE CONCLUSION ================= -->
+        <div class="study-stage-card space-y-4" id="study-stage-6">
+          <div class="flex items-center justify-between border-b border-app-border pb-3">
+            <div class="flex items-center space-x-2.5">
+              <span class="study-stage-badge stage-badge-unlocked">CONCLUSION</span>
+              <h3 class="text-sm font-semibold text-app-text font-mono">Executive Synthesis & Final Study Findings</h3>
+            </div>
+            <span id="save-indicator-conclusion" class="text-[10px] font-mono text-emerald-400 transition opacity-0">Auto-saved ✓</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-mono text-app-muted font-semibold">Write Final Scientific Evaluation & Laboratory Conclusions:</label>
+            <textarea class="study-notes-area min-h-[100px]" data-stage-key="conclusion" placeholder="Synthesize findings regarding perceptual color preservation, spatial layout adherence, and potential model hallucinatory drift..."></textarea>
+          </div>
+
+          <div class="flex items-center justify-end space-x-3 pt-2">
+            <button onclick="window.StudyLab.exportPDFReport()" class="btn-acid text-xs py-2.5 px-6 flex items-center space-x-2">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Export Full Multi-Page Report (PDF)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slide Footer Navigation -->
+      <div class="slide-footer-nav">
+        <button onclick="switchTab('pipeline')" class="btn-clear-pill">
+          ← Back: 07 Technical Architecture
+        </button>
+        <div class="flex items-center space-x-2">
+          <span class="text-app-muted text-[11px] hidden sm:inline font-mono">Module 08 of 08</span>
           <button onclick="switchTab('home')" class="btn-acid text-xs py-2 px-4">
             Return to Home ⌂
           </button>
@@ -2437,6 +2898,12 @@
 
   <!-- Neon Image-to-Text Parchment Scroll Loading Engine -->
   <script src="/static/neon_loader.js"></script>
+
+  <!-- jsPDF Multi-Page PDF Exporter -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Visual Pipeline & Study Lab Controller -->
+  <script src="/static/study_lab.js"></script>
 
   <!-- Application Logic -->
   <script src="/static/app.js?v=5.0"></script>

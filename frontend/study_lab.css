@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Visual Pipeline & Study Lab - Stylesheet
+   Glassmorphic sci-fi study interface, 3D scatter plot container,
+   Before/After comparison slider, SVG histograms, and Fidelity Gauge.
+   ========================================================================== */
+
+/* Stage Container & Glassmorphism */
+.study-stage-card {
+  background: var(--panel, #111622);
+  border: 1px solid var(--line, #1e293b);
+  border-radius: var(--radius, 20px);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.study-stage-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 8px 32px -8px rgba(56, 189, 248, 0.12);
+}
+
+.study-stage-card.is-locked {
+  opacity: 0.55;
+  filter: grayscale(0.65);
+  pointer-events: none;
+}
+
+/* Stage Header & Status Badges */
+.study-stage-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stage-badge-unlocked {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.stage-badge-processing {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  animation: pulse-border 1.5s infinite;
+}
+
+.stage-badge-locked {
+  background: rgba(140, 160, 186, 0.1);
+  color: #8ca0ba;
+  border: 1px solid rgba(140, 160, 186, 0.2);
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: rgba(56, 189, 248, 0.3); }
+  50% { border-color: rgba(56, 189, 248, 0.8); box-shadow: 0 0 12px rgba(56, 189, 248, 0.3); }
+}
+
+/* 3D Scatter Container */
+.study-3d-scatter-box {
+  width: 100%;
+  height: 280px;
+  position: relative;
+  background: #060910;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.study-3d-scatter-box:active {
+  cursor: grabbing;
+}
+
+.scatter-overlay-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: rgba(140, 160, 186, 0.8);
+  pointer-events: none;
+  background: rgba(6, 9, 16, 0.7);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Monochrome Channel Preview Cards */
+.channel-preview-card {
+  background: #090d15;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0.75rem;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.channel-preview-card:hover {
+  transform: translateY(-2px);
+}
+
+.channel-preview-card.card-red:hover { border-color: #ef4444; }
+.channel-preview-card.card-green:hover { border-color: #22c55e; }
+.channel-preview-card.card-blue:hover { border-color: #3b82f6; }
+
+.channel-preview-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+/* SVG Histogram Styling */
+.study-hist-svg {
+  width: 100%;
+  height: 120px;
+  background: #090d16;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hist-bar {
+  transition: opacity 0.15s ease, height 0.2s ease;
+  cursor: pointer;
+}
+
+.hist-bar:hover {
+  opacity: 1 !important;
+  filter: brightness(1.3);
+}
+
+/* Math Drawer (Collapsible) */
+.study-math-drawer {
+  background: #0a0e18;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.study-math-drawer summary {
+  padding: 0.85rem 1.25rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #38bdf8;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.study-math-drawer summary:hover {
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.study-math-content {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #8ca0ba;
+  line-height: 1.6;
+}
+
+.matrix-block {
+  background: #05080e;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  display: inline-block;
+  color: #e0f2fe;
+}
+
+/* Spatial Mask Tabs & Active Swatches */
+.spatial-mask-tab {
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0f1420;
+  color: #8ca0ba;
+}
+
+.spatial-mask-tab.is-active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+/* Interactive Before / After Split Slider */
+.study-slider-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  user-select: none;
+}
+
+.study-slider-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.study-slider-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.study-slider-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #38bdf8;
+  cursor: ew-resize;
+  box-shadow: 0 0 12px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.5);
+}
+
+.study-slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #111622;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38bdf8;
+  font-size: 12px;
+  cursor: ew-resize;
+}
+
+/* 0-100% Fidelity Gauge */
+.fidelity-gauge-container {
+  position: relative;
+  width: 200px;
+  height: 110px;
+  margin: 0 auto;
+}
+
+.fidelity-gauge-svg {
+  width: 200px;
+  height: 110px;
+}
+
+.fidelity-gauge-needle {
+  transform-origin: 100px 100px;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Prompt Attribution Badges */
+.prompt-attr-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 0.4rem;
+  letter-spacing: 0.04em;
+}
+
+/* Study Notes Textarea */
+.study-notes-area {
+  width: 100%;
+  min-height: 80px;
+  background: #080c14;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  color: #e2e8f0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.study-notes-area:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+}
+
+/* Multi-Page PDF Print Layout */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .study-stage-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    border: 1px solid #cccccc !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    margin-bottom: 2rem;
+  }
+  .navlinks, #navbar, footer, .btn-acid, .btn-clear-pill, #toast {
+    display: none !important;
+  }
+}

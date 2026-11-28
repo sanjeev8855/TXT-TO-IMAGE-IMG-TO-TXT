@@ -836,6 +836,9 @@ async function handleFileUpload(file) {
     if (origPlaceholder) origPlaceholder.classList.add("hidden");
 
     showToast("Image validated and preprocessed.", "success");
+    if (window.StudyLab) {
+      window.StudyLab.onPipelineComplete(data.filename);
+    }
   } catch (err) {
     showToast(err.message, "error");
   }
@@ -983,6 +986,10 @@ async function executeImageToTextPipeline() {
     // Complete loading sequence cleanly to 100%
     if (window.NeonOCRLoader) {
       await window.NeonOCRLoader.complete("VISUAL ANALYSIS & SYNTHESIS COMPLETE (100%)");
+    }
+
+    if (window.StudyLab) {
+      window.StudyLab.onPipelineComplete(state.uploadedFilename);
     }
 
     showToast("Visual understanding & RAG synthesis complete.", "success");

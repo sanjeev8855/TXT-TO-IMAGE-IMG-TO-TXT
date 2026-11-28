@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse, FileResponse
 
 from backend.config import config
 from backend.api.routes import router as api_router
+from backend.api.study_routes import router as study_router
 
 app = FastAPI(
     title="Multimodal Image-to-Text, RAG-Enhanced Text-to-Image Generation and Explainable AI Image Forensics",
@@ -32,6 +33,7 @@ app.add_middleware(
 
 # Include API routes
 app.include_router(api_router)
+app.include_router(study_router)
 
 # Mount outputs directory for generated assets, heatmaps, and uploads
 outputs_dir = config.output_dir
